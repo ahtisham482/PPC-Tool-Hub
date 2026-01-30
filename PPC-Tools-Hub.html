@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPC Tools Hub - All-in-One Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .app-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+            border-right: 1px solid #334155;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-subtitle {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-section {
+            padding: 16px 12px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 12px;
+            margin-bottom: 4px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            border: 1px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #1e293b;
+            border-color: #334155;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(139, 92, 246, 0.15) 100%);
+            border-color: #3b82f6;
+        }
+
+        .nav-item.active .nav-icon {
+            color: #60a5fa;
+        }
+
+        .nav-item.active .nav-text {
+            color: #f1f5f9;
+        }
+
+        .nav-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .nav-icon.blue {
+            background-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .nav-icon.green {
+            background-color: rgba(34, 197, 94, 0.2);
+        }
+
+        .nav-icon.purple {
+            background-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .nav-icon.orange {
+            background-color: rgba(249, 115, 22, 0.2);
+        }
+
+        .nav-icon.pink {
+            background-color: rgba(236, 72, 153, 0.2);
+        }
+
+        .nav-icon.cyan {
+            background-color: rgba(6, 182, 212, 0.2);
+        }
+
+        .nav-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: #94a3b8;
+            transition: color 0.2s ease;
+        }
+
+        .nav-item:hover .nav-text {
+            color: #e2e8f0;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .content-header {
+            height: 60px;
+            background-color: #1e293b;
+            border-bottom: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            gap: 16px;
+        }
+
+        .current-tool-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+
+        .tool-badge {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 4px 10px;
+            border-radius: 20px;
+            background-color: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .header-actions {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .header-btn {
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: transparent;
+            color: #94a3b8;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .header-btn:hover {
+            background-color: #334155;
+            color: #f1f5f9;
+        }
+
+        .iframe-container {
+            flex: 1;
+            background-color: #ffffff;
+            overflow: hidden;
+        }
+
+        .tool-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            text-align: center;
+            padding: 40px;
+        }
+
+        .welcome-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 24px;
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .welcome-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: #64748b;
+            max-width: 400px;
+            line-height: 1.6;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 40px;
+            max-width: 600px;
+        }
+
+        .quick-tool-card {
+            padding: 20px;
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .quick-tool-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .quick-tool-card .icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .quick-tool-card .name {
+            font-size: 12px;
+            font-weight: 500;
+            color: #94a3b8;
+        }
+
+        /* Sidebar Footer */
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid #334155;
+        }
+
+        .version-info {
+            font-size: 11px;
+            color: #475569;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">🚀</div>
+                    <div>
+                        <div class="logo-text">PPC Tools Hub</div>
+                        <div class="logo-subtitle">All-in-One Dashboard</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-section">
+                <div class="nav-label">Tools</div>
+
+                <div class="nav-item" data-tool="duplication-remover"
+                    data-src="https://ahtisham482.github.io/Asin-Duplication/">
+                    <div class="nav-icon blue">🔄</div>
+                    <span class="nav-text">Duplication Remover</span>
+                </div>
+
+                <div class="nav-item" data-tool="placement-optimizer"
+                    data-src="https://ahtisham482.github.io/Placement_Optimizer/">
+                    <div class="nav-icon green">📊</div>
+                    <span class="nav-text">Placement Optimizer</span>
+                </div>
+
+                <div class="nav-item" data-tool="portfolio-manager"
+                    data-src="https://ahtisham482.github.io/Portfolio-Manager/">
+                    <div class="nav-icon purple">📁</div>
+                    <span class="nav-text">Portfolio Manager</span>
+                </div>
+
+                <div class="nav-item" data-tool="rule-changer"
+                    data-src="https://ahtisham482.github.io/Rule-Changer-for-SI/">
+                    <div class="nav-icon orange">⚙️</div>
+                    <span class="nav-text">Rule Changer (SI)</span>
+                </div>
+
+                <div class="nav-item" data-tool="search-harvester"
+                    data-src="https://ahtisham482.github.io/Search-Term-Harverter/">
+                    <div class="nav-icon pink">🔍</div>
+                    <span class="nav-text">Search Term Harvester</span>
+                </div>
+
+                <div class="nav-item" data-tool="sb-video-generator"
+                    data-src="https://ahtisham482.github.io/SB-Video-Campaign-Creator/">
+                    <div class="nav-icon cyan">🎬</div>
+                    <span class="nav-text">SB Video Generator</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="version-info">Version 1.0 • Built with ❤️</div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header" id="contentHeader" style="display: none;">
+                <span class="current-tool-name" id="currentToolName">Tool Name</span>
+                <span class="tool-badge" id="toolBadge">Active</span>
+                <div class="header-actions">
+                    <button class="header-btn" onclick="refreshTool()">
+                        🔄 Refresh
+                    </button>
+                    <button class="header-btn" onclick="openInNewTab()">
+                        ↗️ Open in New Tab
+                    </button>
+                </div>
+            </header>
+
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">🚀</div>
+                <h1 class="welcome-title">Welcome to PPC Tools Hub</h1>
+                <p class="welcome-subtitle">Your unified dashboard for all Amazon PPC tools. Select a tool from the
+                    sidebar to get started.</p>
+
+                <div class="tools-grid">
+                    <div class="quick-tool-card" onclick="loadTool('duplication-remover')">
+                        <div class="icon">🔄</div>
+                        <div class="name">Duplication Remover</div>
+                    </div>
+                    <div class="quick-tool-card" onclick="loadTool('placement-optimizer')">
+                        <div class="icon">📊</div>
+                        <div class="name">Placement Optimizer</div>
+                    </div>
+                    <div class="quick-tool-card" onclick="loadTool('portfolio-manager')">
+                        <div class="icon">📁</div>
+                        <div class="name">Portfolio Manager</div>
+                    </div>
+                    <div class="quick-tool-card" onclick="loadTool('rule-changer')">
+                        <div class="icon">⚙️</div>
+                        <div class="name">Rule Changer</div>
+                    </div>
+                    <div class="quick-tool-card" onclick="loadTool('search-harvester')">
+                        <div class="icon">🔍</div>
+                        <div class="name">Search Harvester</div>
+                    </div>
+                    <div class="quick-tool-card" onclick="loadTool('sb-video-generator')">
+                        <div class="icon">🎬</div>
+                        <div class="name">SB Video Generator</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool iframe container -->
+            <div class="iframe-container" id="iframeContainer" style="display: none;">
+                <iframe id="toolIframe" class="tool-iframe"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        let currentToolSrc = '';
+
+        // Tool name mapping
+        const toolNames = {
+            'duplication-remover': 'Duplication Remover',
+            'placement-optimizer': 'Placement Optimizer',
+            'portfolio-manager': 'Portfolio Manager',
+            'rule-changer': 'Rule Changer (SI)',
+            'search-harvester': 'Search Term Harvester',
+            'sb-video-generator': 'SB Video Generator'
+        };
+
+        // Initialize event listeners
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const toolId = item.dataset.tool;
+                const toolSrc = item.dataset.src;
+                selectTool(toolId, toolSrc);
+            });
+        });
+
+        function loadTool(toolId) {
+            const navItem = document.querySelector(`[data-tool="${toolId}"]`);
+            if (navItem) {
+                const toolSrc = navItem.dataset.src;
+                selectTool(toolId, toolSrc);
+            }
+        }
+
+        function selectTool(toolId, toolSrc) {
+            // Update active state in sidebar
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[data-tool="${toolId}"]`).classList.add('active');
+
+            // Update header
+            document.getElementById('currentToolName').textContent = toolNames[toolId];
+            document.getElementById('contentHeader').style.display = 'flex';
+
+            // Hide welcome, show iframe
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('iframeContainer').style.display = 'block';
+
+            // Load tool in iframe
+            currentToolSrc = toolSrc;
+            document.getElementById('toolIframe').src = toolSrc;
+        }
+
+        function refreshTool() {
+            const iframe = document.getElementById('toolIframe');
+            iframe.src = iframe.src;
+        }
+
+        function openInNewTab() {
+            if (currentToolSrc) {
+                window.open(currentToolSrc, '_blank');
+            }
+        }
+    </script>
+</body>
+
+</html>
